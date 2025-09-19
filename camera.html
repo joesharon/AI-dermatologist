@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fluorescent Snap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: url('https://images.unsplash.com/photo-1529257414772-1960e7baed90') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 135%;
+      background: rgba(4, 0, 0, 0.93);
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      background: rgba(42, 43, 29, 0.93);
+      border: 2px solid #0ff;
+      box-shadow: 0 0 25px #0ff;
+      border-radius: 20px;
+      max-width: 600px;
+      margin: 100px auto;
+      padding: 30px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      color: #0ff;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    video, canvas, img {
+      width: 100%;
+      max-width: 450px;
+      margin: 15px 0;
+      border-radius: 15px;
+      border: 3px solid #0ff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      display: none;
+    }
+
+    .btn {
+      font-size: 16px;
+      padding: 12px 20px;
+      border: none;
+      margin: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      text-shadow: 0 0 5px #000;
+    }
+
+    .btn-primary { background: #00c6ff; color: #fff; box-shadow: 0 0 15px #00c6ff; }
+    .btn-success { background: #00ff99; color: #000; box-shadow: 0 0 15px #00ff99; }
+    .btn-warning { background: #ffea00; color: #000; box-shadow: 0 0 15px #ffea00; }
+    .btn-danger { background: #ff4d4d; color: #fff; box-shadow: 0 0 15px #ff4d4d; }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #fff;
+    }
+
+    #result {
+      font-size: 22px;
+      color: #ff5e57;
+      margin-top: 20px;
+    }
+
+    #learnMoreBtn {
+      text-decoration: none;
+    }
+
+    .neon-frame {
+      margin-top: 15px;
+      border: 3px dashed #0ff;
+      padding: 10px;
+      border-radius: 15px;
+      background: rgba(0, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <h2>🚀 Let's Snap Your Skin!</h2>
+    
+    <button id="startCamera" class="btn btn-primary">🎥 Activate Camera</button>
+
+    <video id="video" autoplay></video>
+    <canvas id="canvas"></canvas>
+    <img id="capturedImage" alt="Your Snap" />
+
+    <div class="neon-frame">
+      <button id="capture" class="btn btn-success" style="display: none;">📸 Capture</button>
+      <button id="retake" class="btn btn-warning" style="display: none;">🔄 Retake</button>
+      <button id="predict" class="btn btn-danger" style="display: none;">🔍 Predict</button>
+      <a id="learnMoreBtn" class="btn btn-primary" style="display: none;">📘 Learn More</a>
+      <button id="goBack" class="btn btn-primary">🏠 Home</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const capturedImage = document.getElementById("capturedImage");
+    const startCameraBtn = document.getElementById("startCamera");
+    const captureBtn = document.getElementById("capture");
+    const retakeBtn = document.getElementById("retake");
+    const predictBtn = document.getElementById("predict");
+    const learnMoreBtn = document.getElementById("learnMoreBtn");
+    const resultText = document.getElementById("result");
+
+    let stream = null;
+
+    startCameraBtn.addEventListener("click", async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.style.display = "block";
+        captureBtn.style.display = "inline-block";
+        startCameraBtn.style.display = "none";
+        capturedImage.style.display = "none";
+      } catch (error) {
+        alert("Error accessing camera: " + error);
+      }
+    });
+
+    captureBtn.addEventListener("click", () => {
+      const context = canvas.getContext("2d");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      capturedImage.src = canvas.toDataURL("image/png");
+      capturedImage.style.display = "block";
+      stream.getTracks().forEach(track => track.stop());
+      video.style.display = "none";
+      captureBtn.style.display = "none";
+      retakeBtn.style.display = "inline-block";
+      predictBtn.style.display = "inline-block";
+    });
+
+    retakeBtn.addEventListener("click", async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.style.display = "block";
+        captureBtn.style.display = "inline-block";
+        retakeBtn.style.display = "none";
+        predictBtn.style.display = "none";
+        capturedImage.style.display = "none";
+        resultText.innerText = "";
+        learnMoreBtn.style.display = "none";
+      } catch (error) {
+        alert("Error accessing camera: " + error);
+      }
+    });
+
+    predictBtn.addEventListener("click", async () => {
+      const imageData = capturedImage.src;
+      const response = await fetch("/predict_camera", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: imageData }),
+      });
+
+      const result = await response.json();
+      if (result.error) {
+        alert("Prediction error: " + result.error);
+      } else {
+        const prediction = result.prediction;
+        resultText.innerText = "Prediction: " + prediction;
+        learnMoreBtn.href = `/diseases/${encodeURIComponent(prediction)}`;
+        learnMoreBtn.style.display = "inline-block";
+      }
+    });
+
+    document.getElementById("goBack").addEventListener("click", () => {
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>

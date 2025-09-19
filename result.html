@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prediction Result</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #3f2b96, #a8c0ff);
+      background-attachment: fixed;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 600px;
+      width: 80%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      animation: zoomIn 1s ease;
+    }
+
+    @keyframes zoomIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .illustration {
+      width: 130px;
+      margin-bottom: 20px;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      font-size: 30px;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .result-image {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      margin: 20px 0;
+    }
+
+    .prediction-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffeaa7;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      margin: 20px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      margin: 10px;
+      border: none;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #8e44ad, #3498db);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #111;
+        color: white;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 15px;
+        z-index: 100;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn.back-btn {
+      background: linear-gradient(135deg, #636e72, #2c3e50);
+    }
+
+    .btn.learn-btn {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 12px 24px;
+      }
+
+      .prediction-text {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container"> 
+
+    <h2>🔍 Prediction Result</h2>
+    <img src="{{ image }}" alt="Uploaded Image" class="result-image">
+    <h3 class="prediction-text">Predicted Disease: {{ prediction }}</h3>
+
+    <a href="/index" class="btn back-btn">🔙 Go Back</a>
+    <a href="{{ url_for('disease_page', name=prediction) }}" class="btn learn-btn">📘 Learn More</a>
+  </div>
+  <footer>
+    &copy; 2025 AI Dermatologist. All rights reserved.
+</footer>
+</body>
+</html>

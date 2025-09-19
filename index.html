@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skin Disease Prediction</title>
+  <style>
+    /* Body with animated gradient and subtle sparkles */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left,rgb(203, 17, 129), #2575fc);
+      background-size: 400% 400%;
+      animation: animatedBackground 20s ease infinite;
+      overflow-x: hidden;
+      color: #fff;
+      position: relative;
+    }
+  
+    @keyframes animatedBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  
+    /* Sparkle overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle, rgba(236, 52, 10, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+  
+    .container {
+      background: rgba(56, 246, 13, 0.12);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: 0 0 20px #00ffea;
+      color: #fff;
+      width: 90%;
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      animation: fadeInUp 1s ease forwards;
+      z-index: 1;
+      position: relative;
+    }
+  
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  
+    h1 {
+      font-size: 30px;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+  
+    p {
+      font-size: 17px;
+      margin-bottom: 25px;
+      color: #e0e0e0;
+    }
+  
+    .illustration {
+      width: 130px;
+      margin-bottom: 20px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+      
+      .title-row .illustration {
+        width: 90px;
+        height: 90px;
+        animation: float 4s ease-in-out infinite;
+      }
+      
+      .title-row h1 {
+        font-size: 34px;
+        font-weight: 700;
+        margin: 0;
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(115, 208, 16, 0.3);
+
+      }
+      
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  
+    .btn {
+      display: block;
+      width: 80%;
+      max-width: 300px;
+      margin: 15px auto;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1;
+      position: relative;
+    }
+  
+    .btn.upload-btn {
+      background: #ff6b6b;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+  
+    .btn.camera-btn {
+      background: #1dd1a1;
+      box-shadow: 0 4px 15px rgba(29, 209, 161, 0.4);
+    }
+  
+    .btn.back-btn {
+      background: #34495e;
+      box-shadow: 0 4px 15px rgba(52, 73, 94, 0.4);
+    }
+  
+    .btn:hover {
+      transform: scale(1.07);
+      opacity: 0.95;
+    }
+  
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #111;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 15px;
+      z-index: 100;
+  }
+  
+    @media (max-width: 500px) {
+      .container {
+        margin: 60px 15px;
+        padding: 30px 20px;
+      }
+  
+      .btn {
+        font-size: 15px;
+        padding: 12px;
+      }
+    }
+  </style>  
+</head>
+<body>
+
+  <div class="container">
+    <div class="title-row">
+        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Prediction Icon" class="illustration">
+        <h1>AI Dermatologist</h1>
+      </div>
+    <h1>🔍 Skin Disease Prediction</h1>
+    <p>Select an option to begin:</p>
+    <button class="btn upload-btn" onclick="location.href='/upload'">📂 Upload Image</button>
+    <button class="btn camera-btn" onclick="location.href='/camera'">📸 Take a Photo</button>
+    <button class="btn back-btn" onclick="location.href='/'">🏠 Back to Home</button>
+  </div>
+
+  <footer>
+    &copy; 2025 AI Dermatologist. All rights reserved.
+</footer>
+
+</body>
+</html>
